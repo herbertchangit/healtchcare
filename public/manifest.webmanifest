@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Carefolio · Personal Health",
+  "short_name": "Carefolio",
+  "description": "Your checkups, treatments and health trends.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f8f6",
+  "theme_color": "#135e51",
+  "icons": [
+    {
+      "src": "/carefolio-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/carefolio-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/carefolio-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

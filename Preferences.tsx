@@ -3,6 +3,7 @@ import { Cloud, HardDrive, Mail } from "lucide-react";
 import { api, message, type Home } from "./api";
 import { Button } from "./button";
 import { t, language } from "./locale";
+import { InstallApp } from "./InstallApp";
 
 export function Languages() {
   return (
@@ -46,6 +47,7 @@ export function Preferences({
   }
   return (
     <div className="preferences">
+      <InstallApp />
       <strong>
         {data.storageMode === "S3" ? <Cloud /> : <HardDrive />}
         {t("Attachment storage")} · {t(data.storageMode || "Local")}

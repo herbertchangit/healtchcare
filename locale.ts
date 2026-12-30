@@ -1,4 +1,9 @@
 const words: Record<string, [string, string]> = {
+  "Install Carefolio": ["安裝 Carefolio", "安装 Carefolio"],
+  "In Safari, tap Share, then Add to Home Screen.": [
+    "在 Safari 點選「分享」，再選「加入主畫面」。",
+    "在 Safari 中轻点“分享”，再选“添加到主屏幕”。",
+  ],
   "Expand All": ["全部展開", "全部展开"],
   "Collapse All": ["全部收合", "全部折叠"],
   Urine: ["尿液檢查", "尿液检查"],

@@ -3,6 +3,7 @@ import { HeartPulse } from "lucide-react";
 import { Account } from "./Forms";
 import { Hills } from "./Hills";
 import { Languages } from "./Preferences";
+import { InstallApp } from "./InstallApp";
 
 export function Landing({ done }: { done: () => void }) {
   const [idle, setIdle] = useState(false);
@@ -42,6 +43,7 @@ export function Landing({ done }: { done: () => void }) {
           <Languages />
         </header>
         <Account done={done} landing />
+        <InstallApp />
       </section>
     </main>
   );

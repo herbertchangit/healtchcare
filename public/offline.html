@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#135e51" />
+    <title>Carefolio</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #f3f8f6;
+        color: #123f37;
+        font: 1rem/1.6 system-ui;
+        text-align: center;
+      }
+      main {
+        max-width: 23rem;
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin: 1rem 0 0;
+      }
+      p {
+        color: #49665e;
+        margin: 0.6rem 0 1.6rem;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        background: #135e51;
+        color: white;
+        border: 0;
+        border-radius: 12px;
+        padding: 0.7rem 1.6rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="carefolio-offline">
+      <svg
+        width="62"
+        height="62"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#135e51"
+        stroke-width="1.7"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3 10C1 4 8 1 12 6C16 1 23 4 21 10M19 15L12 21L5 15M2 12H8L10 9L13 15L15 11L16 12H22"
+        />
+      </svg>
+      <div>Carefolio</div>
+      <h1>Unable to connect</h1>
+      <p>Reconnect to the internet to view or update your health records.</p>
+      <button>Try again</button>
+    </main>
+    <script>
+      const button = document.querySelector("button");
+      button.onclick = () => location.reload();
+      async function reconnect() {
+        if (document.hidden) return;
+        try {
+          const response = await fetch("/manifest.webmanifest", {
+            method: "HEAD",
+            cache: "no-store",
+            credentials: "omit",
+            redirect: "error",
+            signal: AbortSignal.timeout(4500),
+          });
+          if (
+            response.ok &&
+            response.headers.get("content-type")?.includes("manifest+json")
+          )
+            location.reload();
+        } catch {}
+      }
+      window.addEventListener("online", reconnect);
+      document.addEventListener("visibilitychange", reconnect);
+      setInterval(reconnect, 6000);
+      const labels = {
+        "zh-Hant": [
+          "無法連線",
+          "請重新連接網絡以查看或更新您的健康記錄。",
+          "重試",
+        ],
+        "zh-Hans": [
+          "无法连接",
+          "请重新连接网络以查看或更新您的健康记录。",
+          "重试",
+        ],
+      };
+      try {
+        const lang = localStorage.getItem("carefolio.language");
+        if (Object.hasOwn(labels, lang)) {
+          document.documentElement.lang = lang;
+          [
+            document.querySelector("h1").textContent,
+            document.querySelector("p").textContent,
+            button.textContent,
+          ] = labels[lang];
+        }
+      } catch {}
+    </script>
+  </body>
+</html>

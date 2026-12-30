@@ -2,6 +2,14 @@
 
 A local development prototype for personal checkups and treatment history. Use synthetic records while evaluating it. Choose **Sign in** or **Create account** on the mountain landing page for persistent data. The sign-in window fades to 50% opacity and drifts after 15 seconds of inactivity. Interacting pauses it. Reduced motion disables drifting. Signed-out visits to /checkups still use temporary sample records.
 
+## Install Carefolio
+
+Open the HTTPS site in a regular browser window. In Chrome or Edge, choose **Install Carefolio** on the sign-in screen or in account preferences when offered. You can also use the browser's install menu. On iPhone or iPad, open the site in Safari and choose **Share → Add to Home Screen → Add**. Enable **Open as Web App** if offered.
+
+Medical records, reports, edits and sign-in require a connection. The service worker stores only a public offline page in Cache Storage. It retries the original URL when the connection returns. The service worker runs in production builds on HTTPS or localhost. Increment the offline cache version in `public/sw.js` when changing `public/offline.html`.
+
+Run `node generate-icons.mjs` after changing the SVG. Run `npm run build` followed by `node pwa-test.mjs` to test installation and offline recovery against an isolated local server. Both scripts use Chrome.
+
 ## Run locally
 
 Install Node.js 22.12+ and Docker Desktop with Linux containers. From this folder run the following commands. Run the first command only once. It creates a private .env with random database and JWT secrets and refuses to overwrite an existing file.
