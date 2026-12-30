@@ -1,0 +1,117 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+enum Role {
+ MEMBER
+ VIEWER
+ ADMIN
+}
+model User {
+ id String @id @default(uuid())
+ name String
+ email String @unique
+ password String
+ mustChangePassword Boolean @default(false)
+ authVersion Int @default(0)
+ role Role @default(MEMBER)
+ emailAlerts Boolean @default(false)
+ verifyHash String?
+ verifyUntil DateTime?
+ verifyAttempts Int @default(0)
+ sessions Session[]
+ records Record[]
+ notices Notice[]
+ pendingTests PendingTest[]
+ profile UserProfile?
+}
+model UserProfile {
+ userId String @id
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ encrypted Bytes
+}
+model Session {
+ hash String @id
+ expires DateTime
+ userId String
+ authVersion Int @default(0)
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+}
+model TestGroup {
+ id String @id @default(uuid())
+ name String
+ nameKey String @unique
+ translatedName String @default("")
+ tests LabTest[]
+ urineTests UrineTest[]
+}
+model UrineTest {
+ key String @id
+ name String
+ translatedName String
+ unit String
+ reference String
+ groupId String
+ group TestGroup @relation(fields:[groupId],references:[id],onDelete:Restrict)
+ @@index([groupId])
+}
+model LabTest {
+ id String @id @default(uuid())
+ bands Json?
+ groupId String?
+ group TestGroup? @relation(fields:[groupId],references:[id],onDelete:SetNull)
+ @@index([groupId])
+ name String
+ translatedName String
+ unit String
+ low Float
+ high Float
+ @@unique([name,unit])
+}
+model PendingTest {
+ id String @id @default(uuid())
+ bands Json?
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ name String
+ translatedName String
+ unit String
+ low Float
+ high Float
+ @@unique([userId,name,unit])
+}
+model Record {
+ id String @id @default(uuid())
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ kind String
+ title String
+ date String
+ details Json
+ fileKey String?
+ fileName String?
+ revision Int @default(0)
+ attachments Attachment[]
+ created DateTime @default(now())
+ @@index([userId,date])
+}
+model Attachment {
+ id String @id @default(uuid())
+ recordId String
+ record Record @relation(fields:[recordId],references:[id],onDelete:Cascade)
+ fileName String
+ fileKey String
+ created DateTime @default(now())
+ @@index([recordId])
+}
+model Notice {
+ id String @id @default(uuid())
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ message String
+ seen Boolean @default(false)
+ created DateTime @default(now())
+}

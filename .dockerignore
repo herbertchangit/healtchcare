@@ -1,0 +1,10 @@
+node_modules
+public/ocr
+.git
+.env*
+uploads
+dist
+*.log
+*.docx
+*.png
+

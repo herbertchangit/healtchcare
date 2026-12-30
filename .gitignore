@@ -1,0 +1,9 @@
+node_modules/
+public/ocr/
+.env
+.env.admin-login*
+dist/
+uploads/
+*.log
+*.docx
+
