@@ -1305,6 +1305,7 @@ export function Add({
                                 setFocused(undefined);
                                 if (
                                   editingCheckup &&
+                                  !e.relatedTarget &&
                                   describe(result).groupId !== item.groupId
                                 ) {
                                   requestAnimationFrame(() => {

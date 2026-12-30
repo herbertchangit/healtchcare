@@ -205,7 +205,10 @@ try {
   await first.getByText(/Catalog match/).waitFor();
   assert.equal(await p.locator("dialog").count(), 0);
   assert.equal(await p.locator("[data-row] .fields").count(), 3);
-  await p.locator(".result-group:has([name=value2]) summary").click();
+  await first.locator("[name=name1]").blur();
+  await p.locator("[name=name1]").waitFor();
+  if (!(await p.locator("[name=value2]").isVisible()))
+    await p.locator(".result-group:has([name=value2]) summary").click();
   await p.locator("[name=value2]").fill("");
   await p.locator(".results-heading button").waitFor();
   await search.fill("HGB");
